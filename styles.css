@@ -1,0 +1,873 @@
+/* =========================================
+   1. General Settings
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --primary: #3867d6;
+    --primary-dark: #2852b8;
+    --primary-light: #edf3ff;
+    --success: #20bf6b;
+    --danger: #eb5757;
+    --warning: #f2a93b;
+    --text: #263238;
+    --muted: #7b8794;
+    --border: #e5eaf2;
+    --background: #f4f7fc;
+    --white: #ffffff;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   2. Form Elements
+========================================= */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+    transition: 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(56, 103, 214, 0.10);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a0aab8;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   3. Login Section
+========================================= */
+
+.auth-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #edf3ff, #f8faff);
+}
+
+.auth-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 430px;
+    padding: 42px 35px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(30, 60, 110, 0.10);
+    text-align: center;
+}
+
+.auth-card h1 {
+    color: var(--primary);
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.auth-card > p {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.auth-card h2 {
+    margin-bottom: 22px;
+    font-size: 23px;
+}
+
+#auth-button {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    padding: 14px;
+}
+
+#auth-button:hover {
+    background: var(--primary-dark);
+}
+
+.switch-auth {
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+#toggle-auth {
+    background: none;
+    color: var(--primary);
+    padding: 0;
+    font-weight: bold;
+}
+
+#auth-message {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* =========================================
+   4. Dashboard
+========================================= */
+
+.dashboard {
+    max-width: 1250px;
+    margin: auto;
+    padding: 32px;
+}
+
+/* =========================================
+   5. Main Header
+========================================= */
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.top-bar h1 {
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.top-bar p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+#logout-button {
+    background: #fff0f0;
+    color: #d63031;
+    font-weight: bold;
+    padding: 12px 22px;
+}
+
+#logout-button:hover {
+    background: #ffe0e0;
+}
+
+/* =========================================
+   6. My Teams Section
+========================================= */
+
+.teams-section {
+    background: var(--white);
+    padding: 28px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(30, 60, 110, 0.04);
+}
+
+.teams-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.teams-header h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.teams-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.teams-header button {
+    background: var(--primary);
+    color: white;
+    padding: 13px 20px;
+}
+
+.teams-header button:hover {
+    background: var(--primary-dark);
+}
+
+/* Teams Grid */
+
+.teams-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+/* Team Card */
+
+.team-card {
+    background: #f9fbff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.25s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+    border-color: #b9ccf5;
+    box-shadow: 0 8px 20px rgba(56, 103, 214, 0.08);
+}
+
+.team-card h3 {
+    color: var(--primary);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.team-card p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.team-card button {
+    margin-top: 15px;
+    background: var(--primary);
+    color: white;
+}
+
+/* =========================================
+   7. Invitations
+========================================= */
+
+.invitations-panel {
+    background: #f7f9ff;
+    border: 1px solid #dce6fb;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.invitations-panel h2 {
+    font-size: 19px;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.invitations-panel > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.invitation-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.invitation-card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.invitation-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.invitation-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.accept-button {
+    background: #e8f8ef;
+    color: #159957;
+}
+
+.reject-button {
+    background: #fff0f0;
+    color: #d63031;
+}
+
+/* =========================================
+   8. Team Workspace Header
+========================================= */
+
+.team-workspace-header {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+#back-to-teams-button {
+    background: var(--primary-light);
+    color: var(--primary);
+    margin-bottom: 17px;
+}
+
+.team-workspace-header h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.team-workspace-header p {
+    color: var(--muted);
+}
+
+/* =========================================
+   9. Invite Team Member
+========================================= */
+
+.invite-member-panel {
+    background: #f0f5ff;
+    border: 1px solid #d8e4fb;
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.invite-member-panel h2 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.invite-member-panel > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+#invite-member-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#invite-email {
+    flex: 1;
+    margin: 0;
+    background: white;
+}
+
+#send-invitation-button {
+    background: var(--primary);
+    color: white;
+    white-space: nowrap;
+}
+
+.invitation-note {
+    font-size: 12px !important;
+    color: #7d8998 !important;
+    margin-top: 15px;
+    margin-bottom: 0 !important;
+}
+
+#invitation-message {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* =========================================
+   10. Statistics
+========================================= */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #edf0f5;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 13px;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* =========================================
+   11. Project Progress
+========================================= */
+
+.progress-section {
+    background: white;
+    padding: 27px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.progress-section h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 13px;
+    background: #e9eef6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #20bf6b, #38d996);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#progress-text {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   12. Tasks Section
+========================================= */
+
+.tasks-section {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(30, 60, 110, 0.04);
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.tasks-header h2 {
+    font-size: 22px;
+}
+
+#add-task-button {
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    padding: 13px 20px;
+}
+
+#add-task-button:hover {
+    background: var(--primary-dark);
+}
+
+/* =========================================
+   13. Search and Filters
+========================================= */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.filters input,
+.filters select {
+    margin-bottom: 0;
+}
+
+.filters input {
+    flex: 2;
+}
+
+.filters select {
+    flex: 1;
+}
+
+/* =========================================
+   14. Task Cards
+========================================= */
+
+.tasks-list {
+    display: grid;
+    gap: 15px;
+}
+
+.task-card {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 21px;
+    border-radius: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    transition: 0.2s ease;
+}
+
+.task-card:hover {
+    border-color: #c5d5f5;
+    box-shadow: 0 5px 15px rgba(56, 103, 214, 0.05);
+}
+
+.task-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.task-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.edit-button {
+    background: #eaf0ff;
+    color: var(--primary);
+}
+
+.delete-button {
+    background: #fff0f0;
+    color: #d63031;
+}
+
+.status-select {
+    max-width: 155px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #9aa4b2;
+    padding: 30px 15px;
+    font-size: 14px;
+}
+
+/* =========================================
+   15. Modal Windows
+========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 32, 55, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 490px;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+    animation: modalAppear 0.2s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    font-size: 22px;
+    margin-bottom: 23px;
+    color: var(--text);
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    margin-bottom: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 13px;
+}
+
+#save-task-button {
+    background: var(--primary);
+    color: white;
+}
+
+#save-task-button:hover {
+    background: var(--primary-dark);
+}
+
+#cancel-task-button {
+    background: #eef1f5;
+    color: #4d5968;
+}
+
+#cancel-team-button {
+    background: #eef1f5;
+    color: #4d5968;
+}
+
+.modal-buttons button[type="submit"] {
+    background: var(--primary);
+    color: white;
+}
+
+/* =========================================
+   16. Responsive Design - Tablet
+========================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        padding: 22px;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .teams-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* =========================================
+   17. Responsive Design - Mobile
+========================================= */
+
+@media (max-width: 600px) {
+
+    .dashboard {
+        padding: 15px;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .top-bar h1 {
+        font-size: 27px;
+    }
+
+    #logout-button {
+        width: 100%;
+    }
+
+    .teams-section,
+    .tasks-section,
+    .progress-section {
+        padding: 19px;
+    }
+
+    .teams-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .teams-header button {
+        width: 100%;
+    }
+
+    .teams-list {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card p {
+        font-size: 27px;
+    }
+
+    .tasks-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #add-task-button {
+        width: 100%;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .task-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .status-select {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    #invite-member-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #send-invitation-button {
+        width: 100%;
+    }
+
+    .invitation-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .invitation-actions {
+        width: 100%;
+    }
+
+    .invitation-actions button {
+        flex: 1;
+    }
+
+    .team-workspace-header {
+        padding: 18px;
+    }
+
+    .modal-content {
+        padding: 24px 20px;
+    }
+
+    .auth-card {
+        padding: 32px 22px;
+    }
+
+}
+
+/* =========================================
+   18. Small Mobile Screens
+========================================= */
+
+@media (max-width: 380px) {
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .auth-card h1 {
+        font-size: 29px;
+    }
+
+}

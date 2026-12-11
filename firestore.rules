@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service cloud.firestore {
+
+  match /databases/{database}/documents {
+
+    match /tasks/{taskId} {
+
+      // Allow logged-in users to read tasks
+      allow read: if request.auth != null;
+
+      // Allow logged-in users to create their own tasks
+      allow create: if request.auth != null
+                    && request.resource.data.createdBy == request.auth.uid;
+
+      // Allow logged-in users to update tasks
+      allow update: if request.auth != null
+                    && resource.data.createdBy is string
+                    && request.resource.data.createdBy == resource.data.createdBy;
+
+      // Allow logged-in users to delete tasks
+      allow delete: if request.auth != null;
+
+    }
+
+  }
+
+}

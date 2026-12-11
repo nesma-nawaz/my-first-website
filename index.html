@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TeamCloud - Team Task Management</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ================================= -->
+        <!-- Login Section -->
+        <!-- ================================= -->
+
+        <section id="auth-section" class="auth-section">
+
+            <div class="auth-card">
+
+                <h1>☁ TeamCloud</h1>
+
+                <p>Cloud-Based Team Task Management</p>
+
+                <h2 id="auth-title">Welcome Back</h2>
+
+                <form id="auth-form">
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email Address"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <button type="submit" id="auth-button">
+                        Login
+                    </button>
+
+                </form>
+
+                <p id="auth-message"></p>
+
+                <p class="switch-auth">
+                    Don't have an account?
+
+                    <button id="toggle-auth" type="button">
+                        Sign Up
+                    </button>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- Dashboard Section -->
+        <!-- ================================= -->
+
+        <section id="dashboard-section" class="dashboard hidden">
+
+
+            <!-- Top Header -->
+
+            <header class="top-bar">
+
+                <div>
+
+                    <h1>☁ TeamCloud</h1>
+
+                    <p>Team Task Management System</p>
+
+                </div>
+
+                <button id="logout-button">
+                    Logout
+                </button>
+
+            </header>
+
+
+            <!-- ================================= -->
+            <!-- My Teams Section -->
+            <!-- ================================= -->
+
+            <section id="teams-section" class="teams-section">
+
+                <div class="teams-header">
+
+                    <div>
+
+                        <h2>My Teams</h2>
+
+                        <p>
+                            Manage your teams and collaborate with members.
+                        </p>
+
+                    </div>
+
+                    <button id="create-team-button">
+                        + Create New Team
+                    </button>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- Team Invitations -->
+                <!-- ================================= -->
+
+                <div id="invitations-panel" class="invitations-panel hidden">
+
+                    <h2>Team Invitations</h2>
+
+                    <p>
+                        You have received invitations to join these teams.
+                    </p>
+
+                    <div id="invitations-list">
+
+                        <p class="empty-message">
+                            No pending invitations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- Teams List -->
+                <!-- ================================= -->
+
+                <div id="teams-list" class="teams-list">
+
+                    <p class="empty-message">
+                        You haven't joined any teams yet.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- Team Workspace -->
+            <!-- ================================= -->
+
+            <section id="team-workspace" class="hidden">
+
+
+                <!-- Workspace Header -->
+
+                <div class="team-workspace-header">
+
+                    <button id="back-to-teams-button">
+                        ← Back to My Teams
+                    </button>
+
+                    <div>
+
+                        <h2 id="current-team-name">
+                            Team Name
+                        </h2>
+
+                        <p id="current-team-role">
+                            Team Workspace
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- Invite Team Member -->
+                <!-- ================================= -->
+
+                <div id="invite-member-panel" class="invite-member-panel hidden">
+
+                    <h2>Invite Team Member</h2>
+
+                    <p>
+                        Enter the email address of the person you want to invite.
+                    </p>
+
+                    <form id="invite-member-form">
+
+                        <input
+                            type="email"
+                            id="invite-email"
+                            placeholder="Enter member's email address"
+                            required
+                        >
+
+                        <button type="submit" id="send-invitation-button">
+                            Send Invitation
+                        </button>
+
+                    </form>
+
+                    <p class="invitation-note">
+                        The invited person must have a TeamCloud account
+                        or register using the same email address.
+                        Invitations appear inside TeamCloud.
+                    </p>
+
+                    <p id="invitation-message"></p>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- Statistics -->
+                <!-- ================================= -->
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+
+                        <h3>Total Tasks</h3>
+
+                        <p id="total-tasks">0</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>To Do</h3>
+
+                        <p id="todo-tasks">0</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>In Progress</h3>
+
+                        <p id="progress-tasks">0</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>Completed</h3>
+
+                        <p id="completed-tasks">0</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- Project Progress -->
+                <!-- ================================= -->
+
+                <div class="progress-section">
+
+                    <h2>Project Progress</h2>
+
+                    <div class="progress-bar">
+
+                        <div id="progress-fill"></div>
+
+                    </div>
+
+                    <p id="progress-text">
+                        0% Completed
+                    </p>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- Team Tasks -->
+                <!-- ================================= -->
+
+                <div class="tasks-section">
+
+                    <div class="tasks-header">
+
+                        <h2>Team Tasks</h2>
+
+                        <button id="add-task-button">
+                            + Add New Task
+                        </button>
+
+                    </div>
+
+
+                    <!-- Filters -->
+
+                    <div class="filters">
+
+                        <input
+                            type="text"
+                            id="search-input"
+                            placeholder="Search tasks..."
+                        >
+
+                        <select id="filter-status">
+
+                            <option value="all">
+                                All Tasks
+                            </option>
+
+                            <option value="To Do">
+                                To Do
+                            </option>
+
+                            <option value="In Progress">
+                                In Progress
+                            </option>
+
+                            <option value="Completed">
+                                Completed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Task List -->
+
+                    <div id="tasks-list" class="tasks-list">
+
+                        <p class="empty-message">
+                            No tasks available yet.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </section>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- Create Team Modal -->
+    <!-- ================================= -->
+
+    <div id="team-modal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>Create New Team</h2>
+
+            <form id="team-form">
+
+                <input
+                    type="text"
+                    id="team-name"
+                    placeholder="Enter Team Name"
+                    required
+                >
+
+                <div class="modal-buttons">
+
+                    <button type="submit">
+                        Create Team
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-team-button"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- Add / Edit Task Modal -->
+    <!-- ================================= -->
+
+    <div id="task-modal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2 id="modal-title">
+                Add New Task
+            </h2>
+
+            <form id="task-form">
+
+                <input
+                    type="text"
+                    id="task-title"
+                    placeholder="Task Title"
+                    required
+                >
+
+                <textarea
+                    id="task-description"
+                    placeholder="Task Description"
+                ></textarea>
+
+                <input
+                    type="text"
+                    id="task-assignee"
+                    placeholder="Assigned To"
+                    required
+                >
+
+                <input
+                    type="date"
+                    id="task-deadline"
+                    required
+                >
+
+                <select id="task-status">
+
+                    <option value="To Do">
+                        To Do
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                </select>
+
+
+                <div class="modal-buttons">
+
+                    <button type="submit" id="save-task-button">
+                        Save Task
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-task-button"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- JavaScript -->
+    <!-- ================================= -->
+
+    <script type="module" src="app.js"></script>
+
+</body>
+
+</html>
