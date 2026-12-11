@@ -1,4 +1,4 @@
-# TeamCloud
+﻿# TeamCloud
 ### Cloud-Based Team Task Management System
 
 ## Project Description
@@ -27,4 +27,4 @@ TeamCloud is a cloud-based task management system that helps teams organize, ass
 To provide a simple cloud-based platform that helps teams collaborate and manage their work efficiently.
 
 ## TeamCloud Project
-Cloud Computing Course – 2026
+Cloud Computing Course - 2026
